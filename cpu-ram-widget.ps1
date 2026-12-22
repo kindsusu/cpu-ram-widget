@@ -270,7 +270,7 @@ function Draw-UsageBadge($g, [int]$x, [int]$cy, [int]$n, [bool]$memory, [bool]$l
     $label = if ($memory) { 'RAM' } else { 'CPU' }
     $value = if ($n -lt 0) { '—' } else { "$n%" }
     $brush = [Drawing.SolidBrush]::new($ink)
-    $format = [Drawing.StringFormat]::GenericTypographic
+    $format = [Drawing.StringFormat]::new([Drawing.StringFormat]::GenericTypographic)   # 원본은 공용 객체라 복사해서 바꾼다
     try {
         $format.LineAlignment = 'Center'
         $format.FormatFlags = $format.FormatFlags -bor [Drawing.StringFormatFlags]::NoWrap
